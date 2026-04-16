@@ -2,21 +2,38 @@
 
 Private technical documentation repository for an Ender 3 Pro running a Klipper-based control stack. This repository is structured as a troubleshooting playbook and systems documentation project rather than a general hobby archive.
 
-## Purpose
+## Overview
 
-This repository documents a real printer platform with an emphasis on:
+This repository documents a real printer platform with an emphasis on structured troubleshooting, hardware and software integration, embedded Linux administration, and repeatable technical documentation.
 
-- troubleshooting discipline
-- hardware and software integration
-- embedded Linux administration on Raspberry Pi
-- networking stability and host reliability
-- repeatable, sanitized technical documentation
+It is designed as a private portfolio-quality playbook rather than a casual project log.
 
-## Project scope
+## Why this repository matters
+
+- 🔧 Real-world troubleshooting on a live hardware and software platform
+- 🧭 Clear technical writing with explicit evidence boundaries
+- 🖧 Cross-layer thinking across printer hardware, host configuration, and networking
+- 📝 Reusable documentation that is structured for later handoff and review
+
+## What this repository is
+
+This repository is organized as a technical playbook instead of a chronological build log. The goal is to make it easy to understand:
+
+- the environment
+- the symptoms
+- the possible causes considered
+- what was tested
+- what changed
+- the result
+- what remains uncertain
+
+Not every issue is presented as fully resolved. The value of the repository is in how the work is documented: confirmed facts are separated from interpretation, uncertainty is preserved, and sensitive information is excluded by default.
+
+## 📌 Project scope
 
 The source platform is an Ender 3 Pro with a Raspberry Pi host and a Klipper, Moonraker, and Fluidd software stack. The documentation focuses on documented issues, tested changes, operating constraints, and remaining uncertainty where a final root cause or final fix was not provided.
 
-## Environment summary
+## 🧱 Environment summary
 
 | Area | Documented value |
 | --- | --- |
@@ -32,7 +49,7 @@ The source platform is an Ender 3 Pro with a Raspberry Pi host and a Klipper, Mo
 | Display | Bit Pi TFT50 V2.1 DSI + UART touchscreen |
 | Fan | Noctua NF-A4x20 5V PWM fan |
 
-## Repository layout
+## 🗂 Repository layout
 
 | Path | Purpose |
 | --- | --- |
@@ -43,22 +60,36 @@ The source platform is an Ender 3 Pro with a Raspberry Pi host and a Klipper, Mo
 | `artifacts/` | Reserved for sanitized screenshots, logs, and before/after evidence |
 | `portfolio/` | Short statement of portfolio relevance and project value |
 
-## Documentation standards
+## 💼 What this repository demonstrates
 
-- Only documented facts are included as facts.
-- Unconfirmed details are marked `Needs confirmation`.
-- Sensitive information is excluded by default.
-- Final root cause claims are not stated unless explicitly supported.
-- Reusable structure is favored over narrative detail.
+| Area | Evidence in repository |
+| --- | --- |
+| Embedded Linux administration | Raspberry Pi host OS, interface notes, boot and storage planning, network stabilization documentation |
+| Hardware and software integration | Klipper host stack, mainboard, drivers, display, accelerometer, and fan integration notes |
+| Troubleshooting discipline | Consistent issue templates, documented symptoms, explicit uncertainty, preventive guidance |
+| Systems thinking | Cross-layer treatment of printer hardware, host configuration, and network behavior |
+| Documentation quality | Sanitized structure, reusable Markdown files, separation of facts from assumptions |
 
-## How to use this repository
+## 🧪 Troubleshooting method
 
-1. Start with `docs/system-overview.md` and `docs/network-setup.md` for environment context.
-2. Use `docs/known-issues-index.md` to locate issue-specific writeups.
-3. Review `troubleshooting/` files for structured incident records.
-4. Use `configs/` and `diagrams/` as sanitized reference material only.
+The issue records follow a consistent format:
 
-## Current documentation focus
+1. Define the environment.
+2. Record the observed symptoms.
+3. Separate possible causes from confirmed causes.
+4. Record what was tested and what changed.
+5. State the result without overstating certainty.
+6. Preserve remaining uncertainty and preventive guidance.
+
+## 🚀 Recommended reading path
+
+1. Start with `docs/system-overview.md` for platform context.
+2. Read `docs/network-setup.md` for host connectivity context.
+3. Use `docs/known-issues-index.md` to find issue-specific records quickly.
+4. Review `troubleshooting/` for structured incident writeups.
+5. Use `configs/` and `diagrams/` as sanitized reference material.
+
+## 📂 Current documentation focus
 
 - intermittent `MCU shutdown: timer too close` during prints
 - deprecated MCU code warning related to missing `STEPPER_STEP_BOTH_EDGE`
@@ -68,9 +99,25 @@ The source platform is an Ender 3 Pro with a Raspberry Pi host and a Klipper, Mo
 - Wi-Fi stability and BSSID pinning
 - slicer and model warnings affecting print stability review
 
-## Privacy and sanitization
+## 🔍 Representative technical themes
 
-This repository is intended for private GitHub use. Before any push to GitHub, confirm that:
+- print runtime stability under documented motion settings
+- host-side reliability and storage planning on Raspberry Pi
+- peripheral integration through UART, SPI, I2C, and GPIO
+- Wi-Fi stability in a mesh network environment
+- sanitized configuration and artifact handling for private documentation
+
+## ✅ Documentation standards
+
+- Only documented facts are included as facts.
+- Unconfirmed details are marked `Needs confirmation`.
+- Sensitive information is excluded by default.
+- Final root cause claims are not stated unless explicitly supported.
+- Reusable structure is favored over narrative detail.
+
+## 🔒 Privacy and sanitization
+
+This repository is intended for private GitHub use. Before any push, confirm that:
 
 - the correct GitHub account is connected or signed in
 - the repository should remain private
