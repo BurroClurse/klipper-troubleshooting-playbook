@@ -98,6 +98,11 @@ The issue records follow a consistent format:
 - PWM fan control integration
 - Wi-Fi stability and BSSID pinning
 - slicer and model warnings affecting print stability review
+- TMC2209 UART bus diagnostics
+- BLTouch and bed mesh interaction
+- ADXL345 and input-shaper calibration workflow
+- bootloader and firmware-maintenance notes
+- Klipper upgrade-change watchpoints
 
 ## 🔍 Representative technical themes
 
