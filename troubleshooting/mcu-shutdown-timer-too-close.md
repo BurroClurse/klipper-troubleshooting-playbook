@@ -13,7 +13,7 @@ An intermittent `MCU shutdown: timer too close` condition was documented during 
 | Stepper drivers | TMC2209 on all motion axes and extruder |
 | Host | Raspberry Pi 3 A+ |
 | Host OS | Raspberry Pi OS 64-bit Lite |
-| Control stack | Klipper, Moonraker, Fluidd |
+| Control stack | Klipper, Moonraker, Mainsail, KlipperScreen |
 | Extruder | Creality Sprite Extruder Pro |
 | Z-axis modification | KevinAkasam belt-driven dual Z-axis mod |
 | Input shaping | Enabled and calibrated to 4250 mm/s² |

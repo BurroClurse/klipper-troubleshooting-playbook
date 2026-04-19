@@ -31,7 +31,7 @@ Not every issue is presented as fully resolved. The value of the repository is i
 
 ## 📌 Project scope
 
-The source platform is an Ender 3 Pro with a Raspberry Pi host and a Klipper, Moonraker, and Fluidd software stack. The documentation focuses on documented issues, tested changes, operating constraints, and remaining uncertainty where a final root cause or final fix was not provided.
+The source platform is an Ender 3 Pro with a Raspberry Pi host and a Klipper, Moonraker, and Mainsail software stack. The documentation focuses on documented issues, tested changes, operating constraints, and remaining uncertainty where a final root cause or final fix was not provided.
 
 ## 🧱 Environment summary
 
@@ -42,7 +42,7 @@ The source platform is an Ender 3 Pro with a Raspberry Pi host and a Klipper, Mo
 | Stepper drivers | TMC2209 on all motion axes and extruder |
 | Host | Raspberry Pi 3 A+ |
 | Host OS | Raspberry Pi OS 64-bit Lite |
-| UI and API stack | Klipper, Moonraker, Fluidd |
+| UI and API stack | Klipper, Moonraker, Mainsail, KlipperScreen |
 | Extruder | Creality Sprite Extruder Pro |
 | Z-axis modification | KevinAkasam belt-driven dual Z-axis mod |
 | Input shaping hardware | BTT ADXL345 accelerometer |

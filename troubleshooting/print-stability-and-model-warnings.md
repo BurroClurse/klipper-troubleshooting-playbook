@@ -9,7 +9,7 @@ This record captures slicer or model warning categories that were documented dur
 | Area | Documented value |
 | --- | --- |
 | Printer | Ender 3 Pro |
-| Control stack | Klipper, Moonraker, Fluidd |
+| Control stack | Klipper, Moonraker, Mainsail, KlipperScreen |
 | Input shaping | Enabled and calibrated to 4250 mm/s² |
 
 ## Symptoms

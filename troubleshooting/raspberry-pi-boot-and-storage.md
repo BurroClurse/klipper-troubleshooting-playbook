@@ -10,7 +10,7 @@ Raspberry Pi boot and storage planning was documented as a project concern for t
 | --- | --- |
 | Host | Raspberry Pi 3 A+ |
 | Host OS | Raspberry Pi OS 64-bit Lite |
-| Control stack | Klipper, Moonraker, Fluidd |
+| Control stack | Klipper, Moonraker, Mainsail, KlipperScreen |
 
 ## Symptoms
 

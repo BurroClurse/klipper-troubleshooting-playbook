@@ -12,7 +12,7 @@ Network stability on the Raspberry Pi host is documented here as part of the pri
 | Host OS | Raspberry Pi OS 64-bit Lite |
 | Primary router | TP-Link BE9300 |
 | Mesh satellite | TP-Link AX1800 EasyMesh satellite connected via Ethernet |
-| Control stack | Klipper, Moonraker, Fluidd |
+| Control stack | Klipper, Moonraker, Mainsail, KlipperScreen |
 | Temporary interface used during setup | USB-Ethernet |
 
 ## Symptoms

@@ -12,7 +12,7 @@ This guide captures the official Klipper configuration-check sequence most relev
 | Mainboard | BTT SKR Mini E3 V3.0 |
 | Stepper drivers | TMC2209 on all motion axes and extruder |
 | Host | Raspberry Pi 3 A+ |
-| Control stack | Klipper, Moonraker, Fluidd |
+| Control stack | Klipper, Moonraker, Mainsail, KlipperScreen |
 
 ## Symptoms
 
