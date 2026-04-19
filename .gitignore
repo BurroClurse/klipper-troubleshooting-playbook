@@ -12,3 +12,6 @@ venv/
 __pycache__/
 .pytest_cache/
 .cache/
+
+*.cfg.txt
+*.conf.txt
