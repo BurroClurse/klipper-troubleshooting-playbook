@@ -1,39 +1,15 @@
 # klipper-troubleshooting-playbook
 
-Private technical documentation repository for an Ender 3 Pro running a Klipper-based control stack. This repository is structured as a troubleshooting playbook and systems documentation project rather than a general hobby archive.
+Technical documentation for an Ender 3 Pro running a Klipper-based control stack. This repository is organized as an instructional troubleshooting playbook: it documents the environment, records issue-specific investigations, preserves uncertainty where needed, and keeps configs and artifacts sanitized for safe sharing.
 
-## Overview
+## What You Can Learn Here
 
-This repository documents a real printer platform with an emphasis on structured troubleshooting, hardware and software integration, embedded Linux administration, and repeatable technical documentation.
+- How to document Klipper issues with confirmed facts separated from interpretation
+- How to troubleshoot across printer hardware, host configuration, networking, and firmware updates
+- How to keep configuration excerpts and supporting artifacts sanitized
+- How to use a personal AI model to analyze repo-grounded Klipper issues without turning the model loose on undocumented assumptions
 
-It is designed as a private portfolio-quality playbook rather than a casual project log.
-
-## Why this repository matters
-
-- 🔧 Real-world troubleshooting on a live hardware and software platform
-- 🧭 Clear technical writing with explicit evidence boundaries
-- 🖧 Cross-layer thinking across printer hardware, host configuration, and networking
-- 📝 Reusable documentation that is structured for later handoff and review
-
-## What this repository is
-
-This repository is organized as a technical playbook instead of a chronological build log. The goal is to make it easy to understand:
-
-- the environment
-- the symptoms
-- the possible causes considered
-- what was tested
-- what changed
-- the result
-- what remains uncertain
-
-Not every issue is presented as fully resolved. The value of the repository is in how the work is documented: confirmed facts are separated from interpretation, uncertainty is preserved, and sensitive information is excluded by default.
-
-## 📌 Project scope
-
-The source platform is an Ender 3 Pro with a Raspberry Pi host and a Klipper, Moonraker, and Mainsail software stack. The documentation focuses on documented issues, tested changes, operating constraints, and remaining uncertainty where a final root cause or final fix was not provided.
-
-## 🧱 Environment summary
+## Documented Platform
 
 | Area | Documented value |
 | --- | --- |
@@ -42,54 +18,60 @@ The source platform is an Ender 3 Pro with a Raspberry Pi host and a Klipper, Mo
 | Stepper drivers | TMC2209 on all motion axes and extruder |
 | Host | Raspberry Pi 3 A+ |
 | Host OS | Raspberry Pi OS 64-bit Lite |
-| UI and API stack | Klipper, Moonraker, Mainsail, KlipperScreen |
+| Control stack | Klipper, Moonraker, Mainsail, KlipperScreen |
 | Extruder | Creality Sprite Extruder Pro |
 | Z-axis modification | KevinAkasam belt-driven dual Z-axis mod |
 | Input shaping hardware | BTT ADXL345 accelerometer |
 | Display | Bit Pi TFT50 V2.1 DSI + UART touchscreen |
 | Fan | Noctua NF-A4x20 5V PWM fan |
 
-## 🗂 Repository layout
+## Repository Layout
 
 | Path | Purpose |
 | --- | --- |
-| `docs/` | Environment, system, network, and summary documentation |
-| `troubleshooting/` | Issue-focused writeups using a consistent incident template |
-| `configs/` | Sanitized configuration guidance and safe excerpt patterns |
-| `diagrams/` | System and wiring documentation in Markdown form |
-| `artifacts/` | Reserved for sanitized screenshots, logs, and before/after evidence |
-| `portfolio/` | Short statement of portfolio relevance and project value |
+| `docs/` | Environment, system, network, and workflow documentation |
+| `troubleshooting/` | Issue-focused writeups using a consistent evidence-first template |
+| `configs/` | Sanitized configuration guidance, excerpts, and redaction checklists |
+| `diagrams/` | Wiring and system architecture notes |
+| `artifacts/` | Reserved for sanitized logs, screenshots, and before/after evidence |
+| `portfolio/` | Short summary of the project’s technical value |
 
-## 💼 What this repository demonstrates
-
-| Area | Evidence in repository |
-| --- | --- |
-| Embedded Linux administration | Raspberry Pi host OS, interface notes, boot and storage planning, network stabilization documentation |
-| Hardware and software integration | Klipper host stack, mainboard, drivers, display, accelerometer, and fan integration notes |
-| Troubleshooting discipline | Consistent issue templates, documented symptoms, explicit uncertainty, preventive guidance |
-| Systems thinking | Cross-layer treatment of printer hardware, host configuration, and network behavior |
-| Documentation quality | Sanitized structure, reusable Markdown files, separation of facts from assumptions |
-
-## 🧪 Troubleshooting method
-
-The issue records follow a consistent format:
-
-1. Define the environment.
-2. Record the observed symptoms.
-3. Separate possible causes from confirmed causes.
-4. Record what was tested and what changed.
-5. State the result without overstating certainty.
-6. Preserve remaining uncertainty and preventive guidance.
-
-## 🚀 Recommended reading path
+## Recommended Reading Path
 
 1. Start with `docs/system-overview.md` for platform context.
-2. Read `docs/network-setup.md` for host connectivity context.
-3. Use `docs/known-issues-index.md` to find issue-specific records quickly.
+2. Read `docs/network-setup.md` and `docs/software-stack.md`.
+3. Use `docs/known-issues-index.md` to jump to issue-specific records.
 4. Review `troubleshooting/` for structured incident writeups.
 5. Use `configs/` and `diagrams/` as sanitized reference material.
 
-## 📂 Current documentation focus
+## AI-Assisted Workflow
+
+This repo works well with a personal local model when you want grounded help interpreting documented configs and troubleshooting notes.
+
+Recommended workflow:
+
+1. Collect only the relevant sanitized files for the question.
+2. Attach the matching config excerpts and troubleshooting docs together.
+3. Use a grounded prompt that forces the model to quote exact lines and preserve `Needs confirmation` markers.
+4. Treat model suggestions as interpretation until they are backed by the repository.
+5. Ask before destructive changes such as firmware flashing or broad config replacement.
+
+See `docs/local-model-prompt-template.md` for a reusable prompt template and runtime guidance. The documented example settings are:
+
+- `thinking`: enabled
+- `temperature`: `0.4`
+
+`LM Studio` is a good local runner for this workflow, and other OpenAI-compatible local runners can work too. Claude can also be used, but it is optional and not required by this repository.
+
+## Documentation Standards
+
+- Only documented facts are included as facts.
+- Unconfirmed details are marked `Needs confirmation`.
+- Sensitive information is excluded by default.
+- Final root-cause claims are not stated unless explicitly supported.
+- Reusable structure is favored over narrative detail.
+
+## Current Documentation Focus
 
 - intermittent `MCU shutdown: timer too close` during prints
 - deprecated MCU code warning related to missing `STEPPER_STEP_BOTH_EDGE`
@@ -104,30 +86,10 @@ The issue records follow a consistent format:
 - bootloader and firmware-maintenance notes
 - Klipper upgrade-change watchpoints
 
-## 🔍 Representative technical themes
+## Sanitization Notes
 
-- print runtime stability under documented motion settings
-- host-side reliability and storage planning on Raspberry Pi
-- peripheral integration through UART, SPI, I2C, and GPIO
-- Wi-Fi stability in a mesh network environment
-- sanitized configuration and artifact handling for private documentation
+Before publishing new logs, screenshots, or config excerpts:
 
-## ✅ Documentation standards
-
-- Only documented facts are included as facts.
-- Unconfirmed details are marked `Needs confirmation`.
-- Sensitive information is excluded by default.
-- Final root cause claims are not stated unless explicitly supported.
-- Reusable structure is favored over narrative detail.
-
-## 🔒 Privacy and sanitization
-
-This repository is intended for private GitHub use. Before any push, confirm that:
-
-- the correct GitHub account is connected or signed in
-- the repository should remain private
-- no sensitive IPs, credentials, or private logs are included
-
-## Status
-
-This is an initial structured draft based on supplied project facts only. Several sections intentionally retain `Needs confirmation` markers where implementation detail, chronology, logs, or final outcomes were not provided.
+- remove credentials, tokens, private IPs, hostnames, and private URLs
+- preserve only the configuration needed to explain the issue
+- keep `Needs confirmation` markers where the source material remains incomplete
